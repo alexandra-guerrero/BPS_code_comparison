@@ -2,6 +2,8 @@
 
 git repo for project comparing three population synthesis codes, the rapid BPS code COSMIC, the hybrid code COSMIC-METISSE, and the detailed code POSYDON.
 
+## Summary of scripts
+
 Scripts to run COSMIC and COSMIC-METISSE populations:
 
 `run_cosmic_evolve.py`
@@ -39,3 +41,12 @@ Scripts to run and parse POSYDON data:
 `POS_rerun_binary_pop_fine-timestep.py` -- finds SMT mass transfer Cases before 1st SN using nearest neighbor interpolation
 
 `POS_rerun_binary_pop.py` -- re-runs a single binary with fine timestep nearest neighbor interpolation
+
+## Citation
+
+If you use any of the material provided here, please cite: 
+
+1. The paper: https://ui.adsabs.harvard.edu/abs/2026arXiv260821609G/abstract
+2. The Zenodo entry for this repo: (TBD)
+3. The Zenodo entry for the data release: (TBD) 
+
