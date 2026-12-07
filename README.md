@@ -2,41 +2,30 @@
 
 git repo for project comparing three population synthesis codes, the rapid BPS code COSMIC, the hybrid code COSMIC-METISSE, and the detailed code POSYDON.
 
+## Workflow:
+
+1.) Create a single-metallicity initial binary population with POSYDON using a `.ini` file and run with POSYDONv2
+
+2.) Run `create_pos_ZAMS_large_number.py`
+  a.) creates the ZAMS DataFrame from POSYDON run to use as InitialBinaries in COSMIC and METISSE
+
+3.) Run `run_cosmic_evolve_no-kicks.py` (TODO: rename for all functionality - make 1 script for COS/MET and kicks/no-kicks) to evolve the InitialBinaries population with COSMIC and METISSE, for kicks and no kicks using the appropriate `argparse` flags
+
+4.) Parse POSYDON population to retrieve BBH merger population and associated data for radii, HR, and remnant masses
+  a.) Run `create_PsyGrid_radii_data.py`: finds the maximum radii on the HMS-HMS MESA grid for all points. The resulting DataFrame is used for interpolation with real populations (in paper_figures.ipynb -- TODO: CHECK).
+  b.) Run `POS_HR_tracks.py`: saves the necessary data to create HR diagram tracks with POSYDON MESA points. The resulting DataFrame is used to create figures in paper_figures.ipynb (-- TODO: CHECK).
+  c.) ???
+
+5.) Run `run_cosmic_parse_no-kicks.py` (TODO: rename for all functionality - make 1 script for COS/MET and kicks/no-kicks) to parse resulting COSMIC and METISSE population to extract all DCO mergers (BBH, BNS, and NSBH). 
+
+6.) Pre-calculate maximum radii and remnant masses for COSMIC and COSMIC-METISSE populations. The resulting DataFrames are used to create figures in paper_figures.ipynb (-- TODO: CHECK).
+  a.) Run `run_cosmic_fine-timestep_rmax.py`
+  b.) Run `extract_remnant_mass.py`
+
 ## Summary of scripts
-
-Scripts to run COSMIC and COSMIC-METISSE populations:
-
-`run_cosmic_evolve.py`
-
-`run_cosmic_evolve_no-kicks.py`
-
-`run_metisse_evolve.py`
-
-`run_metisse_evolve_no-kicks.py`
-
-
-
-Scripts to parse raw COSMIC and COSMIC-METISSE populations for (merging) BBHs:
-
-`run_cosmic_parse.py`
-
-`run_cosmic_parse_no-kicks.py` -- most up-to-date and allows for both kicks and no kicks
-
-Scripts to pre-calculate maximum radii and remnant masses for COSMIC and COSMIC-METISSE populations:
-
-`run_cosmic_fine-timestep_rmax.py`
-
-`extract_remnant_mass.py`
-
-
 
 Scripts to run and parse POSYDON data:
 
-`create_pos_ZAMS_large_number.py` -- creates the ZAMS DataFrame from POSYDON run to use as InitialBinaries in COSMIC and METISSE
-
-`create_PsyGrid_radii_data.py` -- finds the maximum radii on the HMS-HMS MESA grid for all points. Use for interpolation with real populations.
-
-`POS_HR_tracks.py` -- saves the necessary data to create HR diagram tracks with POSYDON MESA points.
 
 `POS_rerun_binary_pop_fine-timestep.py` -- finds SMT mass transfer Cases before 1st SN using nearest neighbor interpolation
 
