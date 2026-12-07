@@ -4,7 +4,7 @@ git repo for project comparing three population synthesis codes, the rapid BPS c
 
 ## Workflow:
 
-1.) Create a single-metallicity initial binary population with POSYDON using a `.ini` file and run with POSYDONv2
+1.) Create single-metallicity initial binary populations with POSYDON using the `.ini` files in `./config` and run with POSYDONv2
 
 2.) Run `create_pos_ZAMS_large_number.py`
   - a.) creates the ZAMS DataFrame from POSYDON run to use as InitialBinaries in COSMIC and METISSE
