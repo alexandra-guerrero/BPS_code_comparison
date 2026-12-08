@@ -18,7 +18,7 @@ parser.add_argument("--Z", type=str, required=True, help="Metallicity of input P
 parser.add_argument("--Zsun", type=str, help="Solar metallicity. Default: 0.0142", default=0.0142)
 parser.add_argument("--outdir", type=str, default='./', help="Output directory to save evolved ZAMS file")
 parser.add_argument("--enforce_q", type=bool, default=False, help="DEPRICATED - keep False. Boolean on whether to enforce q_ZAMS < 1. Default: False")
-
+parser.add_argument("--no_kicks",type=bool,default=False, help="Flag to identify if using the POSYDON runs that have supernova kicks or do not. Default=False. However, this flag should be True for main results in BPS code comp paper.")
 #####
 
 args = parser.parse_args()
@@ -39,6 +39,13 @@ os.environ['PATH_TO_POSYDON_DATA']=path_to_posydon_data
 
 from posydon.popsyn.synthetic_population import Population
 
+no_kicks = args.no_kicks
+if no_kicks:
+    fname_quali="_no-kicks" # Filename qualifier to denote if you do not consider SN kicks.
+    print("Using no kicks population.")
+else:
+    fname_quali=""
+
 ######################
 # Setting script arguments
 ######################
@@ -53,7 +60,7 @@ met = args.Z
 Z_solar = args.Zsun
 enforce_q = args.enforce_q
 print(f"enforce_q set to {enforce_q}")
-f = indir + f"{met}_Zsun_population.h5"
+f = indir + f"{met}_Zsun_population{fname_quali}.h5" # NOTE: have to manually change the file name of POSYDON runs to make sure these files are identifiable. POSYDON defaults to "XeXX_Zsun_population.h5" no matter the run.
 pop = Population(f)
 print(f"Number of binaries in {met} Zsun population: {pop.number_of_systems}")
 # Generating necessary other data for POSYDON populations that aren't automatically created in Evolve runs.
@@ -118,8 +125,8 @@ for col in add_col_heads:
 
 if enforce_q:
     print("Creating filename based on enforced_q")
-    save_parsed_fn = args.outdir + f"POSYDON_ZAMS_{met}_Zsun_parsed-for-COSMIC_q-enforced.h5"
+    save_parsed_fn = args.outdir + f"POSYDON_ZAMS_{met}_Zsun_parsed-for-COSMIC_q-enforced{fname_quali}.h5"
 else:
-    save_parsed_fn = args.outdir + f"POSYDON_ZAMS_{met}_Zsun_parsed-for-COSMIC.h5"
+    save_parsed_fn = args.outdir + f"POSYDON_ZAMS_{met}_Zsun_parsed-for-COSMIC{fname_quali}.h5"
 df_pos_ZAMS.to_hdf(save_parsed_fn, key = "df") 
 print(f"saved file to {save_parsed_fn}")
